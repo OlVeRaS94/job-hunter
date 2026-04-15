@@ -1,0 +1,46 @@
+{
+  "name": "jobhunter",
+  "version": "0.1.0",
+  "description": "App de escritorio para buscar trabajo — scraping, kanban, CV con IA",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.jobhunter.app",
+    "productName": "JobHunter",
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "files": [
+      "**/*",
+      "!node_modules/.cache",
+      "!*.md"
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.6.7",
+    "better-sqlite3": "^9.4.3",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "keywords": [
+    "empleo",
+    "trabajo",
+    "scraping",
+    "kanban"
+  ],
+  "author": "Toni Oliveira Garcia",
+  "license": "MIT"
+}

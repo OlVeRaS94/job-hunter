@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.anthropic.com https://www.infojobs.net https://es.indeed.com https://www.tecnoempleo.com https://www.linkedin.com;">
+  <title>JobHunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/views.css">
+</head>
+<body>
+
+  <!-- CUSTOM TITLEBAR (para frame:false) -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag">
+      <span class="logo">Job<span>Hunter</span></span>
+      <span class="version-badge"><v0 class="1 1"></v0></span>
+    </div>
+    <div class="titlebar-center">
+      <div class="sync-status" id="sync-status"></div>
+    </div>
+    <div class="titlebar-controls">
+      <span class="tb-new-badge" id="new-offers-badge" style="display:none"></span>
+      <button class="tb-btn" id="sync-btn" onclick="App.sync()" title="Sincronizar ofertas">↻</button>
+      <button class="tb-btn" onclick="electron.minimize()">─</button>
+      <button class="tb-btn" onclick="electron.maximize()">□</button>
+      <button class="tb-btn close" onclick="electron.close()">✕</button>
+    </div>
+  </div>
+
+  <!-- MAIN LAYOUT -->
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+      <div class="nav-item active" data-view="ofertas" onclick="App.navigate('ofertas')" title="Ofertas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span class="nav-label">Ofertas</span>
+        <span class="nav-badge" id="nav-badge-ofertas"></span>
+      </div>
+      <div class="nav-item" data-view="kanban" onclick="App.navigate('kanban')" title="Candidaturas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="nav-label">Kanban</span>
+        <span class="nav-badge" id="nav-badge-kanban"></span>
+      </div>
+      <div class="nav-item" data-view="cv" onclick="App.navigate('cv')" title="CV + Carta IA">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span class="nav-label">CV + IA</span>
+      </div>
+      <div class="nav-item" data-view="stats" onclick="App.navigate('stats')" title="Analíticas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="nav-label">Stats</span>
+      </div>
+      <div class="nav-sep"></div>
+      <div class="nav-item" data-view="config" onclick="App.navigate('config')" title="Configuración">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="nav-label">Config</span>
+      </div>
+    </nav>
+
+    <!-- VIEWS CONTAINER -->
+    <main class="views-container" id="views-container">
+      <!-- Views are injected by views/*.js -->
+    </main>
+
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container"></div>
+
+  <!-- MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="App.closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>window.Views = {}</script>
+  <script src="services/db.js"></script>
+  <script src="services/scraper.js"></script>
+  <script src="services/ai.js"></script>
+  <script src="views/ofertas.js"></script>
+  <script src="views/kanban.js"></script>
+  <script src="views/cv.js"></script>
+  <script src="views/stats.js"></script>
+  <script src="views/config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
